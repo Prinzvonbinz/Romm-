@@ -2,143 +2,163 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ROMMÉ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rommé Punkte</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#F6F1E7;--card:#FFFFFF;--line:#E8DFCC;--ink:#1A1A1A;--mut:#7A7466;--green:#1B4332;--gold:#C9A227;--red:#E5484D}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
-header{background:var(--green);color:#fff;padding:18px 16px 14px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:28px;letter-spacing:-1px}header h1 span{color:#F3CA7B}
-header p{margin:4px 0 12px;opacity:.75;font-size:13px}
-nav{display:flex;gap:8px}nav button{flex:1;border:0;background:#ffffff22;color:#fff;padding:11px;border-radius:999px;font-weight:700;cursor:pointer}
-nav button.on{background:#fff;color:var(--green)}
-.wrap{max-width:620px;margin:0 auto;padding:16px 14px 40px}
-.page{display:none}.page.show{display:block}
-h2{font-size:22px;margin:6px 0 2px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 12px #00000008}
-.row{display:flex;gap:8px;align-items:center}
-input,select{flex:1;min-width:0;background:#F8F5EE;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:12px;font-size:15px;outline:none}
-input:focus,select:focus{border-color:var(--green)}
-.btn{border:0;background:var(--green);color:#fff;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}
-.btn.gold{background:var(--gold);color:#111}.btn.light{background:#EEE8D8;color:var(--ink)}.btn.red{background:var(--red);color:#fff}.btn.small{padding:8px 11px;font-size:13px}
-.player{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:8px}
-.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#F6F1E7}
-.player b{font-size:16px}.player small{color:var(--mut)}
-.chip{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
-.chip.sel{background:var(--green);color:#fff;border-color:var(--green)}
-.seg{display:flex;background:#EEE8D8;padding:4px;border-radius:999px;margin-bottom:12px}.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:999px;font-weight:700;cursor:pointer}.seg button.on{background:#fff;box-shadow:0 1px 6px #0002}
-.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F0EAD9}
-.switch:last-child{border:0}.switch small{color:var(--mut);display:block}
-.switch input{width:48px;height:26px;appearance:none;background:#D8D0BC;border-radius:99px;position:relative;flex:none;padding:0;cursor:pointer}
-.switch input:checked{background:var(--green)}.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%}.switch input:checked::after{left:25px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 4px;text-align:center;border-bottom:1px solid #F0EAD9}th{font-size:11px;color:var(--mut);text-transform:uppercase}td:first-child{text-align:left;font-weight:700}td input{width:64px;text-align:center;padding:8px}
-.acc{border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:#fff;overflow:hidden}
-.acc>button{width:100%;text-align:left;background:transparent;border:0;padding:14px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;font-size:15px}
-.acc>div{display:none;padding:0 14px 14px;font-size:14px;line-height:1.65;color:#444}
-.acc.open>div{display:block}
-.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#F3CA7B;color:#111;margin-right:6px}
-.pill.t{background:#D8CCFF}.pill.v{background:#C8F0D4}
-.small{font-size:12px;color:var(--mut)}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:12px;display:none;z-index:99}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.kpi div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.kpi b{font-size:20px;display:block}.kpi span{font-size:12px;color:var(--mut)}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;color:#fff;background:radial-gradient(circle at top,#1d7a4f,#0b3d28 70%);min-height:100vh;padding:16px}
+main{max-width:620px;margin:auto}
+header{text-align:center;padding:14px 0 18px}
+.suits{font-size:24px;letter-spacing:8px}
+.suits .red{color:#ff5a5a}
+h1{margin:4px 0 0;font-size:38px;letter-spacing:1px}
+.sub{color:#cdeedd;margin-top:4px}
+.card{background:rgba(255,255,255,.97);color:#17211b;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+h2{margin:0 0 14px;font-size:20px}
+.row{display:flex;gap:8px}
+input{width:100%;padding:13px;border:2px solid #d8e2dc;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:#178a52}
+button{border:0;border-radius:12px;padding:13px 16px;background:#178a52;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+button:active{transform:scale(.98)}
+.secondary{background:#e7efe9;color:#14532d}
+.danger{background:#fee2e2;color:#991b1b}
+.player{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e5ebe7}
+.player:last-child{border:0}
+.rank{width:32px;height:32px;border-radius:50%;background:#e7efe9;display:grid;place-items:center;font-weight:900}
+.rank.first{background:#facc15}
+.name{font-weight:800;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{color:#68766d;font-size:13px;margin-top:2px}
+.total{font-size:28px;font-weight:900;color:#0f6b3e}
+.score{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;margin-top:10px}
+.score label{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score input{text-align:center}
+.full{width:100%;margin-top:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid #e5ebe7}
+th:first-child,td:first-child{text-align:left;color:#68766d}
+details summary{font-size:19px;font-weight:900;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p,details li{color:#46534a;line-height:1.55}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.values div{background:#eef6f1;border-radius:12px;padding:11px;font-weight:700}
+.empty{text-align:center;color:#7a877e;padding:12px}
+.hidden{display:none}
+.dealer{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900;margin-left:6px}
 </style>
 </head>
 <body>
+<main>
 <header>
-<h1>🃏 Rommé</h1><p>Spieler • Punkte • Regeln — alles an einem Ort</p>
-<nav><button class="on" data-p="spieler">Spieler</button><button data-p="spiel">Spiel</button><button data-p="regeln">Regeln</button></nav>
+<div class="suits">♠ <span class="red">♥</span> ♣ <span class="red">♦</span></div>
+<h1>ROMMÉ</h1>
+<div class="sub">Punkte · Runden · Rangliste</div>
 </header>
-<div class="wrap">
 
-<!-- SPIELER -->
-<section class="page show" id="page-spieler">
-<h2>Wer spielt mit?</h2><p class="sub">Namen werden automatisch gespeichert.</p>
-<div class="card"><div class="row"><input id="newName" placeholder="Name eingeben" maxlength="20"><select id="newEmoji" style="flex:none;width:68px"><option>👤</option><option>👑</option><option>🦊</option><option>🐻</option><option>🐱</option><option>👵</option><option>👴</option><option>🧑</option></select><button class="btn" onclick="addPlayer()">Hinzufügen</button></div></div>
-<div id="playerList"></div>
+<section class="card">
+<h2>Spieler</h2>
+<div class="row">
+<input id="name" placeholder="Spielername" maxlength="20">
+<button id="addPlayer">Hinzufügen</button>
+</div>
+<div id="ranking"></div>
 </section>
 
-<!-- SPIEL -->
-<section class="page" id="page-spiel">
-<div id="setup">
-<h2>Neues Spiel</h2><p class="sub">Modus wählen, Spieler tippen, los.</p>
-<div class="seg" id="modeSeg"><button class="on" data-mode="casual">Casual • 31</button><button data-mode="tournament">Turnier • 40</button></div>
-<div class="card"><p style="margin:0 0 10px;font-weight:700">Spieler</p><div id="pick" class="row" style="flex-wrap:wrap"></div></div>
-<div class="card"><p style="margin:0 0 8px;font-weight:700">Gastgeber — seine Hausregeln gelten</p><select id="hostSel"></select><p class="small" id="hostPreview" style="margin:8px 0 0"></p></div>
-<button class="btn" style="width:100%;padding:15px;font-size:16px" onclick="startGame()">▶ Spiel starten</button>
-<div id="history" style="margin-top:14px"></div>
-</div>
-
-<div id="live" style="display:none">
-<div class="kpi"><div><span>Runde</span><b id="roundNo">1</b></div><div><span>Modus</span><b id="modeLabel">Casual</b></div></div>
-<div class="card"><p class="small" id="activeRules" style="margin:0"></p></div>
-<div class="card"><p style="margin:0 0 10px;font-weight:700">Rest-Augen eintragen</p><p class="small" id="roundHint" style="margin:0 0 10px"></p><div id="roundInputs"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveRound()">Runde speichern</button><button class="btn light" onclick="undoRound()">Zurück</button></div></div>
-<div class="card"><p style="margin:0 0 8px;font-weight:700">Stand</p><div id="scoreTable"></div><div class="row" style="margin-top:12px"><button class="btn gold" onclick="finishGame()" style="flex:1">🏁 Beenden</button><button class="btn red small" onclick="abortGame()">Abbrechen</button></div></div>
+<section class="card hidden" id="roundCard">
+<h2 id="roundTitle">Runde 1</h2>
+<div id="scores"></div>
+<button class="full" id="saveRound">Runde speichern</button>
+<div class="actions">
+<button class="secondary" id="undo">Letzte Runde löschen</button>
+<button class="danger" id="reset">Neues Spiel</button>
 </div>
 </section>
 
-<!-- REGELN -->
-<section class="page" id="page-regeln">
-<h2>Regeln</h2><p class="sub">Tippe eine Regel an, um sie zu lesen.</p>
-<input id="search" placeholder="🔍 Suchen: Joker, Klopfen, Hand-Rommé..." oninput="renderRules()" style="margin-bottom:10px">
-<div class="row" style="margin-bottom:12px;flex-wrap:wrap"><button class="btn light small" onclick="setFilter('all')">Alle</button><button class="btn light small" onclick="setFilter('casual')">Casual</button><button class="btn light small" onclick="setFilter('tournament')">Turnier</button><button class="btn light small" onclick="setFilter('variant')">Varianten</button></div>
-<div class="card"><p style="margin:0 0 8px;font-weight:700">Hausregeln für</p><select id="rulePlayer" onchange="renderHouse()"></select><div id="houseEditor"></div></div>
-<div id="ruleList"></div>
+<section class="card hidden" id="historyCard">
+<h2>Rundenverlauf</h2>
+<div style="overflow-x:auto"><table id="history"></table></div>
 </section>
+
+<section class="card">
+<details>
+<summary>♠ Regelwerk</summary>
+<p><b>Ziel:</b> Alle Handkarten als Folgen oder Sätze auslegen und am Ende die wenigsten Punkte haben.</p>
+<ul>
+<li>Jeder Spieler erhält 13 Karten, der Geber 14.</li>
+<li>Eine <b>Folge</b> besteht aus mindestens 3 aufeinanderfolgenden Karten derselben Farbe, z. B. ♥7 ♥8 ♥9.</li>
+<li>Ein <b>Satz</b> besteht aus 3 oder 4 Karten gleichen Werts in verschiedenen Farben, z. B. ♠7 ♥7 ♦7.</li>
+<li>Beim ersten Auslegen müssen mindestens <b>40 Punkte</b> erreicht werden.</li>
+<li>Ein Joker kann jede fehlende Karte ersetzen.</li>
+<li>Nach dem ersten Auslegen darf man auch an bereits liegende Kombinationen anlegen.</li>
+<li>Die Runde endet, sobald ein Spieler seine letzte Karte ablegt.</li>
+<li>Alle übrigen Handkarten werden als Punkte gezählt. Der Rundensieger erhält 0 Punkte.</li>
+</ul>
+<div class="values">
+<div>2 bis 10 = Kartenwert</div>
+<div>Bube, Dame, König = 10</div>
+<div>Ass = 11</div>
+<div>Joker = 20</div>
 </div>
-<div class="toast" id="toast"></div>
+</details>
+</section>
+</main>
+
 <script>
-const KEY='romme_v3';let data=JSON.parse(localStorage.getItem(KEY)||'null')||{players:[],games:[],current:null};
-let filter='all',mode='casual';
-const DEFAULT={firstMeld:31,jokerCount:6,jokerAnnounce:false,jokerOnlyComplete:false,no1Card2Joker:true,aceWrap:false,knock:false,handDouble:true,robber:false,drawOnlyAfterOut:false,outWithoutJoker:false,pointsTarget:500};
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000);}
-function uid(){return Math.random().toString(36).slice(2,9);}function getP(id){return data.players.find(p=>p.id===id);}
-function nav(p){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.page').forEach(s=>s.classList.remove('show'));document.getElementById('page-'+p).classList.add('show');}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.p));
-document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSetup();});
-function addPlayer(){const n=document.getElementById('newName').value.trim();if(!n)return toast('Name eingeben');if(data.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return toast('Gibt es schon');data.players.push({id:uid(),name:n,emoji:document.getElementById('newEmoji').value,house:{...DEFAULT},wins:0,played:0});document.getElementById('newName').value='';save();renderAll();toast('✅ '+n);}
-function delPlayer(id){if(!confirm('Löschen?'))return;data.players=data.players.filter(p=>p.id!==id);save();renderAll();}
-const RULES=[
-{id:'ziel',cat:'casual',t:'Ziel',b:'Handkarten in Figuren auslegen oder anlegen. Wer zuerst alle ablegt, gewinnt. Am Ende des Zuges immer eine Karte auf den Ablagestapel legen. Gewinnen geht nur, wenn noch eine Karte zum Ablegen übrig ist.'},
-{id:'vorb',cat:'casual',t:'Vorbereitung',b:'2× 55 Karten (2× 52 + 6 Joker). Jeder bekommt 13 Karten. Rest verdeckt in die Mitte. Oberste Karte aufdecken = Ablagestapel.'},
-{id:'ablauf',cat:'casual',t:'Spielablauf',b:'Im Uhrzeigersinn. 1. Ziehen: oberste Karte vom Nachzieh- ODER Ablagestapel. 2. Auslegen / Anlegen / Joker tauschen (nur nach Herauskommen). 3. Abwerfen: 1 Karte offen. Dann ist der Linke dran.'},
-{id:'figur',cat:'casual',t:'Figur',b:'Mind. 3 Karten. Entweder gleicher Wert + verschiedene Symbole (z.B. Pik König, Herz König, Karo König) oder gleiche Farbe + aufeinanderfolgend (z.B. Herz 3, 4, 5, 6). Nach 10: Bube, Dame, König, Ass. Joker ersetzt jede Karte. Ausgelegte Karten nicht zurück auf die Hand.'},
-{id:'ass',cat:'casual',t:'Ass',b:'Ass = höchste Karte (Dame, König, Ass) oder als 1 (Ass, 2, 3). Wert: 11 bzw. 1. Variante: K-A-2 erlaubt.'},
-{id:'heraus',cat:'casual',t:'Herauskommen • 31 Punkte',b:'Erstes Auslegen = Herauskommen. Zusammen mind. 31 Punkte: Bube/Dame/König = 10, 2–10 = Nennwert, Ass = 11 bzw. 1, Joker = Wert der ersetzten Karte. Danach: Anlegen + Joker tauschen erlaubt.'},
-{id:'anlegen',cat:'casual',t:'Anlegen',b:'Einzelne Karten an Figuren anlegen. Beispiel: Liegt Herz 3,4,5,6 → Herz 2 und Herz 7 anlegbar. Beliebig oft pro Zug. Nur nach Herauskommen.'},
-{id:'joker-tausch',cat:'casual',t:'Joker austauschen',b:'Joker in Figur mit passender Handkarte tauschen. Gewonnenen Joker noch im selben Zug in neuer Figur verwenden oder an Figur anlegen. Nur nach Herauskommen.'},
-{id:'ende-casual',cat:'casual',t:'Spielende • Casual',b:'Gewinner = keine Handkarten. Andere zählen Rest-Augen zusammen, Gewinner bekommt sie gutgeschrieben. Joker auf Hand = 20, Ass = 11. Wer zuerst das Ziel erreicht (z.B. 500), gewinnt.'},
-{id:'klopfen',cat:'variant',t:'Klopfen',b:'Nur nach Herauskommen. Auf abgeworfene Karte klopfen = du willst sie. Linke Person der Abwerfenden hat Vorrecht. Will sie sie nicht, darf der zuerst Geklopfte sie nehmen. Wer durch Klopfen eine Karte bekommt, zieht zusätzlich eine Strafkarte vom Nachziehstapel.'},
-{id:'hand',cat:'variant',t:'Hand-Rommé',b:'Alle Handkarten auf einmal auslegen = Hand-Rommé. Zum Abschluss immer eine Karte ablegen. 31-Punkte-Regel entfällt. Auf Punkte: doppelte Punktzahl.'},
-{id:'raeuber',cat:'variant',t:'Räuber-Rommé',b:'Figuren nicht nur anlegen, sondern komplett neu kombinieren. Danach müssen alle neuen Figuren einzeln gültig sein. Joker dürfen neu bestimmt werden. Vorher einigen: Mit/ohne Ablagestapel? Dürfen Karten wieder auf die Hand?'},
-{id:'joker-var',cat:'variant',t:'Joker-Varianten',b:'• Anzahl variierbar. Vorher festlegen.<br>• Joker beim Auslegen ansagen, welche Karte er ersetzt. Nur durch genau diese ersetzbar.<br>• Joker erst tauschen, wenn Figur danach komplett ist.<br>• 1 Karte + 2 Joker nicht erlaubt. In Folge ab 4 Karten dürfen 2 Joker direkt aufeinanderfolgen.<br>• Herauskommen nur ohne Joker.<br>• Herauskommen-Punkte variierbar: 30 / 35 / 40.<br>• Ablagestapel erst nach Herauskommen.'},
-{id:'t-teil',cat:'tournament',t:'Turnier: Teilnehmer & Karten',b:'3 oder mehr Spieler. Am Tisch: 4 Spieler, Geber spielt NICHT mit. An 3er-Tischen spielt Geber mit. 2× 52 + je 3 Joker. Farben: Kreuz, Pik, Herz, Karo. Werte: Joker 20, Ass 11, K/D/B 10, andere = Nennwert.'},
-{id:'t-geben',cat:'tournament',t:'Turnier: Geben',b:'Platz 1 gibt an, im Uhrzeigersinn. Rechter Nachbar von Platz 1 gibt letztes Spiel ab. Geber mischt, rechter Nachbar hebt einmal ab (mind. 4 abheben, mind. 4 liegen lassen). Jeder bekommt einzeln + rundenweise 13 Karten, beginnend links. Oberste Karte erst umdrehen, wenn alle Empfang bestätigt haben. Falsche Zahl: durch Nichtziehen / Nachziehen korrigieren, in dieser Runde nicht auslegen.'},
-{id:'t-zug',cat:'tournament',t:'Turnier: Zug & 40 Punkte',b:'Jeder Zug beginnt mit Ziehen vom offenen ODER verdeckten Stapel. Dann Auslegen oder Ablegen. Mit Ablegen endet Zug. Auslegen nur, wenn zusammen mind. 40 Augen. Danach sofort anlegen / Joker tauschen. Was liegt, das liegt. Wer 40 nicht erreicht, Karten wieder aufnehmen + beliebige Karte (außer Joker) ablegen. Erst im nächsten Turnus wieder auslegen.'},
-{id:'t-figur',cat:'tournament',t:'Turnier: Satz / Sequenz / Joker',b:'Mind. 3 Karten. Satz: z.B. Asse, Könige. Sequenz: gleiche Farbe in Folge, z.B. Ass, König, Dame. Ass vor König oder vor Zwei. Ass = 11 wenn König (oder Joker) in Folge, sonst 1 bei Ass, Zwei, Drei. Joker ersetzt jede Karte, Wert = ersetzte Karte. Joker NICHT nebeneinander, NICHT in Überzahl. Joker in Satz erst, wenn Satz mit 4 Karten voll ist. Eingetauschter Joker sofort wieder aus-/anlegen.'},
-{id:'t-regeln2',cat:'tournament',t:'Turnier: Weitere Regeln',b:'Wer ausgelegt hat, darf auch unter 40 auslegen + anlegen + tauschen. Karte vom offenen Stapel genommen + sofort wieder abgelegt: Nächster dran, Karte gilt als gezogen. Wer nicht dran ist + Karte aufnimmt: zurücklegen. Wer nur noch 1 Karte hat, darf keine Karte vom offenen Stapel ziehen, die das Beenden ermöglicht. Joker nur zur Beendigung auf offenen Stapel. Karten sichtbar über Tischkante halten.'},
-{id:'t-ende',cat:'tournament',t:'Turnier: Spielende',b:'Sieger = Erster, der alle Karten aus-/angelegt + letzte Karte abgelegt hat (Ausnahme: Super-Rommé). Augen der Übrigen offen vom links Sitzenden mitzählen + in Liste eintragen, dann Wertung ermitteln. Stapel verbraucht + keiner hat Rommé: Spiel beendet, Hand-Augen zählen.'},
-{id:'t-wertung',cat:'tournament',t:'Turnier: Wertung 7.1–7.11',b:'7.1 Super-Rommé = 15 WP: Alle 13 Karten ablegen, vorher keine Karte ziehen, keine Karte ablegen.<br>7.2 Hand-Rommé, keiner ausgelegt = 12 WP<br>7.3 Hand-Rommé, ohne Anlegen = 10 WP<br>7.4 Hand-Rommé, mit Anlegen / Jokertausch = 8 WP<br>7.5 Rommé einfach = 5 WP<br>7.6 Augen bis 10 = 3 WP<br>7.7 Augen 11–30 = 2 WP<br>7.8 Augen ab 31, eröffnet = 1 WP<br>7.9 Augen bis 100, nicht eröffnet = 0 WP<br>7.10 Augen über 100, nicht eröffnet = −1 WP<br>7.11 Endergebnis = (Plus-WP − Minus-WP) × 10 − Augen. Auch Minusergebnisse möglich.'},
-{id:'t-liste',cat:'tournament',t:'Turnier: Liste führen',b:'Platz 1 führt Liste. Platz 3 führt bei Meisterschaften Kontrollliste. Nach jedem Spiel Augensummen + WP addieren. Bei Differenz ohne Ursache: negativeres Ergebnis eintragen (z.B. 99/102 = 102 = −1 WP). Alle verantwortlich, jederzeit Einblick. Nach Abschluss von allen unterschreiben. Ohne Unterschrift ungültig. Fair + sportlich.'},
-];
-function setFilter(f){filter=f;renderRules();}
-function renderRules(){const q=(document.getElementById('search').value||'').toLowerCase();const list=RULES.filter(r=>(filter==='all'||r.cat===filter)&&(!q||(r.t+r.b).toLowerCase().includes(q)));document.getElementById('ruleList').innerHTML=list.map(r=>`<div class="acc"><button onclick="this.parentElement.classList.toggle('open')"><span>${r.cat==='tournament'?'<span class="pill t">Turnier</span>':r.cat==='variant'?'<span class="pill">Variante</span>':'<span class="pill v">Casual</span>'} ${r.t}</span><span>›</span></button><div>${r.b}</div></div>`).join('')||'<div class="card">Nichts gefunden.</div>';}
-function renderHouse(){const id=document.getElementById('rulePlayer').value;const p=getP(id);const box=document.getElementById('houseEditor');if(!p){box.innerHTML='';return;}const h=p.house;const sw=(l,k)=>`<div class="switch"><div><b>${l}</b></div><input type="checkbox" ${h[k]?'checked':''} onchange="setH('${p.id}','${k}',this.checked)"></div>`;const num=(l,k,opts)=>`<div class="switch"><div><b>${l}</b></div><select style="flex:none;width:100px" onchange="setH('${p.id}','${k}',Number(this.value))">${opts.map(o=>`<option ${h[k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;box.innerHTML=`<div style="margin-top:8px">${num('Herauskommen-Punkte','firstMeld',[30,31,35,40])}${num('Joker im Spiel','jokerCount',[3,6])}${sw('Joker ansagen','jokerAnnounce')}${sw('Joker nur wenn Figur danach komplett','jokerOnlyComplete')}${sw('K-A-2 erlaubt','aceWrap')}${sw('Klopfen (mit Strafkarte)','knock')}${sw('Hand-Rommé doppelt','handDouble')}${sw('Räuber-Rommé','robber')}${sw('Ablagestapel erst nach Herauskommen','drawOnlyAfterOut')}${sw('Herauskommen nur ohne Joker','outWithoutJoker')}${num('Zielpunkte Casual','pointsTarget',[300,500,1000])}</div>`;}
-function setH(id,k,v){getP(id).house[k]=v;save();renderHouse();renderSetup();}
-function renderAll(){document.getElementById('playerList').innerHTML=data.players.length?data.players.map(p=>`<div class="player"><div class="av">${p.emoji}</div><div><b>${p.name}</b><br><small>${p.house.firstMeld} Pkt • ${p.house.knock?'Klopfen an':'Klopfen aus'} • ${p.wins} Siege</small></div><div style="margin-left:auto;display:flex;gap:6px"><button class="btn light small" onclick="editHouse('${p.id}')">Regeln</button><button class="btn red small" onclick="delPlayer('${p.id}')">✕</button></div></div>`).join(''):'<div class="card">Noch keine Spieler — oben einen Namen hinzufügen.</div>';const sel=document.getElementById('rulePlayer');sel.innerHTML=data.players.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');renderSetup();renderHouse();renderRules();renderHistory();}
-function editHouse(id){document.getElementById('rulePlayer').value=id;nav('regeln');renderHouse();}
-function renderSetup(){document.getElementById('pick').innerHTML=data.players.map(p=>`<span class="chip" data-id="${p.id}" onclick="this.classList.toggle('sel');renderHost()">${p.emoji} ${p.name}</span>`).join('')||'<span class="small">Erst Spieler anlegen.</span>';renderHost();}
-function renderHost(){const hs=document.getElementById('hostSel');const picked=[...document.querySelectorAll('#pick .chip.sel')].map(c=>c.dataset.id);const list=picked.length?picked:data.players.map(p=>p.id);hs.innerHTML=list.map(id=>{const p=getP(id);return `<option value="${id}">${p.emoji} ${p.name}</option>`;}).join('');const h=getP(hs.value)?.house;document.getElementById('hostPreview').textContent=h?`Herauskommen: ${h.firstMeld} Pkt • Klopfen: ${h.knock?'An':'Aus'} • Joker: ${h.jokerCount} • Hand-Rommé: ${h.handDouble?'Doppelt':'Einfach'}`:'';}
-function startGame(){const picked=[...document.querySelectorAll('#pick .chip.sel')].map(c=>c.dataset.id);if(picked.length<2)return toast('Mind. 2 Spieler wählen');const host=getP(document.getElementById('hostSel').value)||getP(picked[0]);data.current={mode,players:picked,host:host.id,rounds:[],round:1,totals:{}};picked.forEach(id=>data.current.totals[id]=0);save();showLive();}
-function showLive(){const c=data.current;if(!c)return;document.getElementById('setup').style.display='none';document.getElementById('live').style.display='block';document.getElementById('roundNo').textContent=c.round;document.getElementById('modeLabel').textContent=c.mode==='casual'?'Casual • 31':'Turnier • 40';const host=getP(c.host);const h=host.house;document.getElementById('activeRules').textContent=`${host.name} • Herauskommen ${h.firstMeld} • Klopfen ${h.knock?'An':'Aus'} • Joker ${h.jokerCount} • K-A-2 ${h.aceWrap?'An':'Aus'} • Räuber ${h.robber?'An':'Aus'}`;document.getElementById('roundHint').textContent=c.mode==='casual'?'Rest-Augen eingeben. Joker auf Hand = 20. Gewinner: Augen 0 + Hand-Rommé ankreuzen.':'Rest-Augen + Status + Abschluss. Wertung wird automatisch nach 7.1–7.11 berechnet.';document.getElementById('roundInputs').innerHTML=c.players.map(id=>{const p=getP(id);return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="min-width:90px">${p.emoji} ${p.name}</b><input type="number" id="a-${id}" placeholder="Augen" min="0"><select id="e-${id}"><option value="win">🏆 Gewinner</option><option value="out">Eröffnet</option><option value="not">Nicht eröffnet</option></select></div>${c.mode==='tournament'?`<select id="w-${id}" style="width:100%;margin-bottom:10px"><option value="none">Kein Sonderfall</option><option value="super">Super-Rommé (15)</option><option value="hand12">Hand-Rommé, keiner ausgelegt (12)</option><option value="hand10">Hand-Rommé, ohne Anlegen (10)</option><option value="hand8">Hand-Rommé, mit Anlegen / Joker (8)</option><option value="simple">Rommé einfach (5)</option></select>`:``}`;}).join('')+(c.mode==='casual'?c.players.map(id=>`<label class="small" style="display:block;margin:4px 0"><input type="checkbox" id="h-${id}" style="flex:none;width:auto"> ${getP(id).name}: Hand-Rommé (doppelt)</label>`).join(''):'');renderScore();}
-function calcT(augen,status,wt){if(wt==='super')return 15;if(wt==='hand12')return 12;if(wt==='hand10')return 10;if(wt==='hand8')return 8;if(wt==='simple')return 5;if(status==='win')return 5;if(augen<=10)return 3;if(augen<=30)return 2;if(status==='out')return 1;if(augen<=100)return 0;return -1;}
-function saveRound(){const c=data.current;let round={n:c.round,entries:{}};c.players.forEach(id=>{const augen=Number(document.getElementById('a-'+id).value||0);const status=document.getElementById('e-'+id).value;if(c.mode==='casual'){let pts=status==='win'?0:augen;let hand=document.getElementById('h-'+id).checked;if(hand&&getP(c.host).house.handDouble)pts*=2;round.entries[id]={augen,pts,status,hand};}else{const wt=document.getElementById('w-'+id).value;const wp=calcT(augen,status,wt);const result=wp*10-(status==='win'?0:augen);round.entries[id]={augen,wp,result,status,winType:wt};}});if(c.mode==='casual'){const w=c.players.find(id=>round.entries[id].status==='win');if(w){let s=0;c.players.forEach(id=>{if(id!==w)s+=round.entries[id].pts;});round.entries[w].pts=s;round.entries[w].gain=s;}}c.rounds.push(round);c.round++;c.players.forEach(id=>{c.totals[id]+=c.mode==='casual'?round.entries[id].pts:round.entries[id].result;});save();showLive();toast('Runde gespeichert');}
-function undoRound(){const c=data.current;if(!c||!c.rounds.length)return;const r=c.rounds.pop();c.round--;c.players.forEach(id=>{c.totals[id]-=c.mode==='casual'?r.entries[id].pts:r.entries[id].result;});save();showLive();}
-function renderScore(){const c=data.current;if(!c)return;let html=`<table><tr><th>Spieler</th>${c.rounds.map(r=>`<th>R${r.n}</th>`).join('')}<th>Gesamt</th></tr>`;c.players.forEach(id=>{const p=getP(id);html+=`<tr><td>${p.emoji} ${p.name}</td>${c.rounds.map(r=>{const e=r.entries[id];return `<td>${c.mode==='casual'?e.pts:(e.wp+' WP<br>'+e.result)}</td>`;}).join('')}<td><b>${c.totals[id]}</b></td></tr>`;});html+='</table>';document.getElementById('scoreTable').innerHTML=html;}
-function abortGame(){if(!confirm('Abbrechen?'))return;data.current=null;save();document.getElementById('setup').style.display='block';document.getElementById('live').style.display='none';}
-function finishGame(){const c=data.current;if(!c)return;const sorted=[...c.players].sort((a,b)=>c.totals[b]-c.totals[a]);const winner=getP(sorted[0]);winner.wins++;c.players.forEach(id=>getP(id).played++);data.games.unshift({date:new Date().toLocaleString('de-DE'),mode:c.mode,winner:winner.name,players:c.players.map(id=>getP(id).name),totals:{...c.totals},rounds:c.rounds.length});data.current=null;save();renderAll();document.getElementById('setup').style.display='block';document.getElementById('live').style.display='none';toast('🏆 '+winner.name+' gewinnt!');}
-function renderHistory(){document.getElementById('history').innerHTML=data.games.length?`<div class="card"><b>Letzte Spiele</b>${data.games.slice(0,3).map(g=>`<p class="small" style="margin:6px 0">🏆 ${g.winner} • ${g.mode==='casual'?'Casual':'Turnier'} • ${g.rounds} Runden • ${g.date}</p>`).join('')}</div>`:'';}
-renderAll();if(data.current)showLive();
+let state=JSON.parse(localStorage.getItem("rommePro")||'{"players":[],"rounds":[]}');
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem("rommePro",JSON.stringify(state));
+const totals=()=>state.players.map((_,i)=>state.rounds.reduce((s,r)=>s+(r[i]||0),0));
+
+function render(){
+const t=totals();
+const order=state.players.map((name,i)=>({name,i,total:t[i]})).sort((a,b)=>a.total-b.total);
+const dealer=state.players.length?state.rounds.length%state.players.length:-1;
+
+$("ranking").innerHTML=state.players.length?order.map((p,pos)=>`
+<div class="player">
+<div class="rank ${pos===0&&state.rounds.length?'first':''}">${pos===0&&state.rounds.length?'👑':pos+1}</div>
+<div><div class="name">${escapeHtml(p.name)}${p.i===dealer?'<span class="dealer">Geber</span>':''}</div>
+<div class="meta">${state.rounds.length} Runden gespielt</div></div>
+<div class="total">${p.total}</div>
+</div>`).join(""):'<div class="empty">Füge mindestens 2 Spieler hinzu.</div>';
+
+$("roundCard").classList.toggle("hidden",state.players.length<2);
+$("historyCard").classList.toggle("hidden",!state.rounds.length);
+$("roundTitle").textContent="Runde "+(state.rounds.length+1)+" eintragen";
+$("scores").innerHTML=state.players.map((name,i)=>`
+<div class="score"><label>${escapeHtml(name)}</label>
+<input type="number" min="0" inputmode="numeric" placeholder="0" data-i="${i}"></div>`).join("");
+
+$("history").innerHTML=
+"<tr><th>Runde</th>"+state.players.map(n=>`<th>${escapeHtml(n)}</th>`).join("")+"</tr>"+
+state.rounds.map((r,i)=>`<tr><td>${i+1}</td>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")+
+"<tr><th>Gesamt</th>"+t.map(v=>`<th>${v}</th>`).join("")+"</tr>";
+}
+function escapeHtml(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+$("addPlayer").onclick=()=>{
+const name=$("name").value.trim();
+if(!name||state.players.length>=6)return;
+state.players.push(name);
+state.rounds.forEach(r=>r.push(0));
+$("name").value="";save();render();$("name").focus();
+};
+$("name").onkeydown=e=>{if(e.key==="Enter")$("addPlayer").click()};
+$("saveRound").onclick=()=>{
+const round=state.players.map((_,i)=>{
+const input=document.querySelector(`[data-i="${i}"]`);
+return Math.max(0,Number(input.value)||0);
+});
+state.rounds.push(round);save();render();
+window.scrollTo({top:0,behavior:"smooth"});
+};
+$("undo").onclick=()=>{state.rounds.pop();save();render()};
+$("reset").onclick=()=>{
+if(confirm("Neues Spiel starten? Alle Punkte werden gelöscht.")){
+state={players:state.players,rounds:[]};save();render();
+}
+};
+render();
 </script>
 </body>
 </html>
